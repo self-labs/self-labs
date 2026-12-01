@@ -10,6 +10,19 @@ não a lista de commits.
 
 ## [Unreleased]
 
+### ✨ Added
+
+- `ARCHITECTURE.md` na raiz, com o mapa do sistema: o pipeline de build, o
+  coletor de números da API do GitHub, os geradores de marca e de cabeçalhos, os
+  dois workflows e o Worker que serve a página, com os fluxos entre eles. A
+  árvore de diretórios saiu do `CLAUDE.md` e passou a viver lá.
+
+### 🔧 Changed
+
+- O deploy não cobra versão nova quando o commit só mexe no `ARCHITECTURE.md`,
+  como já acontecia com o `CLAUDE.md` e o `CHANGELOG.md`: é documentação, e o
+  site no ar não muda.
+
 ## [2026.11.1] - 2026-11-01
 
 ### ✨ Added
@@ -254,6 +267,17 @@ não a lista de commits.
   `/en`, com vitrine de projetos, princípios de engenharia e quatro números
   derivados da API do GitHub. Servida pelo Cloudflare Workers Static Assets no
   apex de `selflabs.org`, sem runtime, sem banco e sem endpoint.
+
+## Legenda
+
+| Tipo          | Significado                               |
+| ------------- | ----------------------------------------- |
+| ✨ Added      | funcionalidade nova                       |
+| 🔧 Changed    | mudança em funcionalidade existente       |
+| ⚠️ Deprecated | funcionalidade que será removida em breve |
+| 🗑️ Removed    | funcionalidade removida nesta versão      |
+| 🐛 Fixed      | correção de defeito                       |
+| 🔐 Security   | vulnerabilidade tratada e endurecimento   |
 
 [Unreleased]: https://github.com/self-labs/self-labs/compare/c450003...HEAD
 [2026.11.1]: https://github.com/self-labs/self-labs/compare/v2026.10.1...c450003
