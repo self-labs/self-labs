@@ -19,6 +19,10 @@ não a lista de commits.
 
 ### 🔧 Changed
 
+- A ação que publica no Cloudflare Workers subiu da v3 para a v4.1.3, fixada por
+  SHA como antes. Ela roda no Node 24, e o aviso de Node 20 descontinuado sumiu
+  do deploy. O Wrangler usado continua o 4 do `package.json`.
+
 - O deploy não cobra versão nova quando o commit só mexe no `ARCHITECTURE.md`,
   como já acontecia com o `CLAUDE.md` e o `CHANGELOG.md`: é documentação, e o
   site no ar não muda.
