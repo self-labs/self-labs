@@ -10,6 +10,8 @@ não a lista de commits.
 
 ## [Unreleased]
 
+## [2026.12.1] - 2026-12-13
+
 ### ✨ Added
 
 - `ARCHITECTURE.md` na raiz, com o mapa do sistema: o pipeline de build, o
@@ -285,7 +287,8 @@ não a lista de commits.
 | 🐛 Fixed      | correção de defeito                       |
 | 🔐 Security   | vulnerabilidade tratada e endurecimento   |
 
-[Unreleased]: https://github.com/self-labs/self-labs/compare/c450003...HEAD
+[Unreleased]: https://github.com/self-labs/self-labs/compare/v2026.12.1...HEAD
+[2026.12.1]: https://github.com/self-labs/self-labs/compare/v2026.11.1...v2026.12.1
 [2026.11.1]: https://github.com/self-labs/self-labs/compare/v2026.10.1...c450003
 [2026.10.1]: https://github.com/self-labs/self-labs/compare/d95e7ed...v2026.10.1
 [2026.8.12]: https://github.com/self-labs/self-labs/compare/d9d8483...d95e7ed
