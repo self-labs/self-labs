@@ -1,13 +1,11 @@
 {
   "order": 6,
   "featured": true,
-  "category": "aberto",
+  "category": "infra",
   "status": "ativo",
   "designator": "U6",
   "org": "CaTeIM",
-  "link": "https://cateim.github.io/DIY/",
-  "repo": "https://github.com/CaTeIM/DIY",
-  "closed": false,
+  "closed": true,
   "stack": [
     "Docker Compose",
     "Portainer",

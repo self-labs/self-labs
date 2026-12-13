@@ -19,6 +19,8 @@ não a lista de commits.
 
 ### 🔧 Changed
 
+- Card do **DIY na Prática** (`src/content/projects/diy.json`) marcado como repositório fechado (`closed: true`, categoria `infra`) e sem links públicos (`link` e `repo` removidos), depois que o `cateim/DIY` passou a privado e o GitHub Pages antigo foi desligado.
+
 - A ação que publica no Cloudflare Workers subiu da v3 para a v4.1.3, fixada por
   SHA como antes. Ela roda no Node 24, e o aviso de Node 20 descontinuado sumiu
   do deploy. O Wrangler usado continua o 4 do `package.json`.
