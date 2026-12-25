@@ -75,11 +75,12 @@ refreshes the proof numbers every Monday and, by committing, triggers the deploy
   "Never print a private repository name".
 
 ### Brand and bitmap generators
-- **What:** `build-brand.mjs` derives the isotipo, wordmark, lockup and
-  `favicon.svg` from the CorelDRAW export; `build-og.mjs` renders `og.png`, the app
-  icons, `favicon.ico` and the e-mail lockup from those SVGs.
+- **What:** `build-brand.mjs` derives the isotipo, wordmark and lockup from the
+  CorelDRAW export and copies `favicon-source.svg` to `favicon.svg`; `build-og.mjs`
+  renders `og.png`, the app icons, `favicon.ico` and the e-mail lockup from those SVGs.
 - **Where:** `scripts/build-brand.mjs`, `scripts/build-og.mjs`. Source
-  `src/assets/brand/selflabs-source.svg`, the only hand-authored brand file.
+  `src/assets/brand/selflabs-source.svg` and `favicon-source.svg`, the two
+  hand-authored brand files.
 - **Key names:** `extractGroup`, `renderTraces`, `writeSvg` (brand);
   `encaixar`, `imagemOpenGraph`, `icone`, `lockupEmail`, `empacotarIco` (bitmaps).
 - **Talks to:** files only. Brand writes `src/assets/brand/*.svg` and
@@ -195,7 +196,7 @@ part of this system.
   workflows/stats.yml   Weekly GitHub API refresh, commits only on change
   dependabot.yml
 scripts/
-  build-brand.mjs   Derives isotipo/wordmark/lockup/favicon from selflabs-source.svg
+  build-brand.mjs   Derives isotipo/wordmark/lockup from selflabs-source.svg, copies the favicon
   fetch-stats.mjs   Reads the GitHub API into src/data/stats.json and public/stats.json
   build-og.mjs      Renders og.png, app icons, favicon.ico and email-lockup.png
   build-headers.mjs Writes dist/_headers, including a hash based CSP. Runs last,

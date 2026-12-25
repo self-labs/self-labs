@@ -10,6 +10,15 @@ não a lista de commits.
 
 ## [Unreleased]
 
+## [2026.12.2] - 2026-12-25
+
+### 🔧 Changed
+
+- **Favicon legível na aba do navegador** (`favicon.svg` e `favicon.ico`): a digital
+  completa virava uma mancha em 16px. O favicon agora é a digital reduzida a 3 curvas
+  grossas, com fundo transparente, o mesmo desenho do ícone do SelfDesk. Os ícones de
+  app, de 180px para cima, continuam com a digital completa.
+
 ## [2026.12.1] - 2026-12-13
 
 ### ✨ Added
@@ -287,7 +296,8 @@ não a lista de commits.
 | 🐛 Fixed      | correção de defeito                       |
 | 🔐 Security   | vulnerabilidade tratada e endurecimento   |
 
-[Unreleased]: https://github.com/self-labs/self-labs/compare/v2026.12.1...HEAD
+[Unreleased]: https://github.com/self-labs/self-labs/compare/v2026.12.2...HEAD
+[2026.12.2]: https://github.com/self-labs/self-labs/compare/v2026.12.1...v2026.12.2
 [2026.12.1]: https://github.com/self-labs/self-labs/compare/v2026.11.1...v2026.12.1
 [2026.11.1]: https://github.com/self-labs/self-labs/compare/v2026.10.1...c450003
 [2026.10.1]: https://github.com/self-labs/self-labs/compare/d95e7ed...v2026.10.1

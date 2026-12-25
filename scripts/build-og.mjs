@@ -215,8 +215,9 @@ async function main() {
     .resize(180, 180)
     .png({ compressionLevel: 9 })
     .toBuffer();
-  const png32 = await sharp(png512)
-    .resize(32, 32)
+  // O .ico sai do favicon.svg, e nao do isotipo: em 32px as trilhas empapam.
+  const favicon = fs.readFileSync(path.join(PUBLIC_DIR, "favicon.svg"), "utf8");
+  const png32 = await sharp(renderizar(favicon, 32))
     .png({ compressionLevel: 9 })
     .toBuffer();
 

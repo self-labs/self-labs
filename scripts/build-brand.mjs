@@ -2,6 +2,7 @@
  * Deriva os ativos de marca a partir do export do CorelDRAW.
  *
  * Fonte: src/assets/brand/selflabs-source.svg (nao editar a mao, e o export cru)
+ *        src/assets/brand/favicon-source.svg (desenhado a mao, so copiado)
  * Saida: src/assets/brand/{isotipo,wordmark,lockup}.svg e public/favicon.svg
  *
  * O export do Corel traz tres coisas que atrapalham no navegador:
@@ -19,6 +20,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SOURCE = path.join(ROOT, "src/assets/brand/selflabs-source.svg");
 const BRAND_DIR = path.join(ROOT, "src/assets/brand");
+const FAVICON_SOURCE = path.join(BRAND_DIR, "favicon-source.svg");
 const PUBLIC_DIR = path.join(ROOT, "public");
 
 /** Mapa das classes do Corel para os tokens de cor da marca. */
@@ -320,23 +322,12 @@ function main() {
     title: "Self-Labs",
   });
 
-  // --- Favicon: o isotipo dentro de um quadrado petroleo com respiro ---
-  // Em 16px as trilhas viram uma mancha, e isso e aceitavel: o que sobrevive e
-  // a silhueta oval em ciano e verde, que ja e reconhecivel na aba do navegador.
-  const faviconPad = Math.max(markW, markH) * 0.14;
-  const faviconSize = Math.max(markW, markH) + faviconPad * 2;
-  const faviconShift = `translate(${((faviconSize - markW) / 2 - markBox.minX).toFixed(2)} ${((faviconSize - markH) / 2 - markBox.minY).toFixed(2)})`;
-
-  writeSvg(path.join(PUBLIC_DIR, "favicon.svg"), {
-    viewBox: `0 0 ${faviconSize.toFixed(2)} ${faviconSize.toFixed(2)}`,
-    body: [
-      `  <rect width="${faviconSize.toFixed(2)}" height="${faviconSize.toFixed(2)}" rx="${(faviconSize * 0.18).toFixed(2)}" fill="#20292E"/>`,
-      `  <g transform="${faviconShift}">`,
-      renderTraces(markPaths, markBox, { stagger: false }).replace(/^/gm, "  "),
-      "  </g>",
-    ].join("\n"),
-    title: "Self-Labs",
-  });
+  // --- Favicon: a digital reduzida a 3 curvas, desenhada a mao ---
+  // Em 16px as trilhas do isotipo viram uma mancha, entao o favicon nao deriva
+  // dele: tem fonte propria e vai copiado como esta. E o mesmo desenho do icone
+  // do SelfDesk (self-labs/selfdesk, brand/icon.svg).
+  fs.copyFileSync(FAVICON_SOURCE, path.join(PUBLIC_DIR, "favicon.svg"));
+  console.log("  public/favicon.svg  copiado de favicon-source.svg");
 
   console.log(
     `\nIsotipo  ${markW.toFixed(0)} x ${markH.toFixed(0)} (${(markW / markH).toFixed(3)}:1), ${markPaths.length} trilhas`,
